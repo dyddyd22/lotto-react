@@ -1,0 +1,52 @@
+:root { color-scheme: light; --ink: #222; --muted: #777; --line: #eee; --bar: #2a78d6; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #f6f6f6; color: var(--ink); font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; line-height: 1.6; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 14px 48px; }
+h1 { font-size: 22px; }
+h2 { font-size: 17px; margin-bottom: 4px; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 16px; margin-top: 16px; }
+p { margin: 6px 0; font-size: 14px; }
+.muted, .notice { color: var(--muted); font-size: 13px; }
+.warn { color: #9a5b00; }
+.games { list-style: none; margin-top: 8px; }
+.games li { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--line); }
+.games li > b { width: 16px; }
+.winning { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; font-size: 13px; }
+.bonus { display: inline-flex; align-items: center; gap: 8px; }
+.balls { display: inline-flex; gap: 6px; }
+.ball { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); box-shadow: inset -3px -4px 8px rgba(0,0,0,.18); }
+/* 동행복권 색상 규칙 */
+.ball.c1 { background: #fbc400; }
+.ball.c2 { background: #69c8f2; }
+.ball.c3 { background: #ff7272; }
+.ball.c4 { background: #aaa; }
+.ball.c5 { background: #b0d840; }
+.ball.miss { opacity: .25; }
+.rank { font-size: 13px; color: var(--muted); }
+.rank.win { color: var(--ink); font-weight: 700; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child { text-align: left; }
+.chart { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 160px; margin-top: 12px; border-bottom: 1px solid #ccc; }
+.col { flex: 1; height: 100%; display: flex; align-items: flex-end; border: 0; background: none; cursor: pointer; }
+.col span { width: 100%; background: var(--bar); border-radius: 4px 4px 0 0; }
+.col:hover span, .col:focus-visible span { background: #17467f; }
+.mean { position: absolute; left: 0; right: 0; border-top: 1px dashed #444; pointer-events: none; }
+.axis { display: flex; gap: 2px; font-size: 10px; color: var(--muted); }
+.axis span { flex: 1; display: flex; justify-content: center; min-width: 0; }
+details { margin-top: 8px; font-size: 13px; }
+.freq { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; margin-top: 8px; }
+@media (max-width: 420px) {
+  .games .ball { width: 32px; height: 32px; font-size: 13px; }
+  .balls { gap: 4px; }
+  .chart, .axis { gap: 1px; }
+  th, td { padding: 7px 4px; font-size: 12px; }
+}
+.tabs { display: flex; gap: 8px; margin-top: 12px; }
+.tabs button { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pnum { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.group { min-width: 34px; font-weight: 700; font-size: 14px; }
+.digit { width: 30px; height: 34px; border: 1px solid #ccc; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
+.digit.miss { opacity: .25; }
